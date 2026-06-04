@@ -149,6 +149,7 @@ export function AdminSettingsPanel() {
   const [oidcScopes, setOidcScopes] = useState("openid email profile");
   const [oidcUserinfoUrl, setOidcUserinfoUrl] = useState("");
   const [oidcAllowedUsers, setOidcAllowedUsers] = useState("");
+  const [oidcAdminGroup, setOidcAdminGroup] = useState("");
   const [oidcSaving, setOidcSaving] = useState(false);
 
   // Create user dialog
@@ -306,6 +307,7 @@ export function AdminSettingsPanel() {
               .join("\n")
           : "",
       );
+      setOidcAdminGroup((config.admin_group as string) ?? "");
     } catch {
       // no OIDC configured yet
     }
@@ -436,6 +438,7 @@ export function AdminSettingsPanel() {
         allowed_users: oidcAllowedUsers
           ? oidcAllowedUsers.split("\n").filter(Boolean).join(",")
           : "",
+        admin_group: oidcAdminGroup,
       });
       toast.success(t("admin.oidcSaved"));
     } catch (e: any) {
@@ -458,6 +461,7 @@ export function AdminSettingsPanel() {
       setOidcScopes("openid email profile");
       setOidcUserinfoUrl("");
       setOidcAllowedUsers("");
+      setOidcAdminGroup("");
       toast.success(t("admin.oidcRemoved"));
     } catch {
       toast.error(t("admin.oidcRemoveFailed"));
@@ -1011,6 +1015,20 @@ export function AdminSettingsPanel() {
               placeholder={"user@example.com\nanother@example.com"}
               rows={3}
               className="w-full px-2 py-1.5 text-xs bg-background border border-border text-foreground placeholder:text-muted-foreground resize-none outline-none focus:ring-1 focus:ring-ring font-mono"
+            />
+          </div>
+          <div className="flex flex-col gap-1">
+            <label className="text-[10px] font-semibold text-muted-foreground uppercase tracking-widest">
+              {t("admin.oidcAdminGroup")}
+            </label>
+            <span className="text-[10px] text-muted-foreground">
+              {t("admin.oidcAdminGroupDesc")}
+            </span>
+            <Input
+              value={oidcAdminGroup}
+              onChange={(e) => setOidcAdminGroup(e.target.value)}
+              placeholder="admin"
+              className="text-xs"
             />
           </div>
           <div className="flex gap-2 justify-end">

@@ -1677,6 +1677,8 @@
     "oidcUserinfoUrl": "Override Userinfo URL",
     "oidcAllowedUsers": "Allowed Users",
     "oidcAllowedUsersDesc": "One email per line. Leave empty to allow all.",
+    "oidcAdminGroup": "Admin Group",
+    "oidcAdminGroupDesc": "Users in this OIDC group will automatically become admins.",
     "removeOidc": "Remove",
     "usersCount": "{{count}} users",
     "createUser": "Create",
